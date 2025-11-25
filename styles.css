@@ -1,0 +1,305 @@
+/* Base reset & theme (from Day 2 / Day 3) */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --card: #0b1220;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --border: #1f2937;
+  --brand: #60a5fa;
+  --brand-strong: #3b82f6;
+  --radius: 14px;
+}
+
+/* Day 2 theme */
+body {
+  background:
+    radial-gradient(1000px 600px at 10% -10%, #0b1220 10%, transparent 60%),
+    radial-gradient(1000px 600px at 90% -10%, #112142 10%, transparent 60%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+a:focus {
+  outline: 2px solid var(--brand-strong);
+  outline-offset: 2px;
+}
+
+/* Layout with CSS Grid (Day 3)*/
+
+.layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header"
+    "main"
+    "footer";
+}
+
+/* nav as the “header” bar */
+.site-nav {
+  display: flex;
+  flex-direction: column;   
+  align-items: stretch;     /* makes full-width links on mobile */
+  gap: 0.75rem;
+  justify-content: center;
+
+  grid-area: header;
+  width: min(100% - 2rem, 960px);
+  margin: 0 auto;
+  padding: 1rem 0 0.5rem;
+
+  background: rgba(17, 24, 39, 0.8);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+
+/* Main content area */
+.site-main {
+  grid-area: main;
+  width: min(100% - 2rem, 960px);
+  margin: 1.5rem auto;
+}
+
+/* Home page can later use cards/sections; About/Contact are single-column */
+.single-column {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+/* Simple footer */
+.site-footer {
+  grid-area: footer;
+  width: min(100% - 2rem, 960px);
+  margin: 0 auto;
+  padding: 1rem 0 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Navigation styling (Flexbox)*/
+
+.nav-link {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.nav-link.is-active {
+  background-color: #ffffff;
+  color: #0b1220;
+  border-color: #ffffff;
+}
+
+/* Card and sections */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+}
+
+
+.single-column .card {
+  margin-top: 1rem;
+}
+
+/* Spacing between sections on the home page */
+section + section {
+  margin-top: 2rem;
+}
+
+
+.project-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.project-card {
+  border-left: 4px solid var(--brand-strong);
+  padding-left: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.sidebar ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin: 0.5rem 0 0;
+}
+
+/* Profile Picture Section */
+
+.profile-section {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.profile-pic {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 4px solid var(--brand-strong);
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+
+.profile-name {
+  font-size: 1.4rem;
+  margin-bottom: 0.3rem;
+}
+
+.profile-tagline {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Contact form styling */
+
+.contact-form {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Labels on their own line */
+.contact-form label {
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+/* Input field styling*/
+.contact-form input {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: lightgray;
+  color: white;
+  padding: 20px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* click inside an input */
+.contact-form input:focus {
+  background-color: #e0e0e0;
+  border-color: #004c99;
+  color: #000000;
+}
+
+/* Button styling */
+.contact-form button {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: blue;
+  color: white;
+  padding: 20px;
+  margin-bottom: 15px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* hover over the button */
+.contact-form button:hover {
+  background-color: #004c99;
+}
+
+
+
+@media (max-width: 600px) {
+  .site-nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-link {
+    text-align: center;
+    width: 100%;
+  }
+
+  /* Softer padding for inputs and button on small screens */
+  .contact-form input,
+  .contact-form button {
+    padding: 14px 16px;
+  }
+}
+
+@media (min-width: 700px) {
+  .site-nav {
+    flex-direction: row;        /* horizontal nav on desktop */
+    align-items: center;
+    justify-content: center;
+  }
+}
+.contact-form {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;          /* space between Name row and Email row */
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+}
